@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrega em Pimenteiras - 07-04-2026</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f0f2f5;
+      padding: 40px 20px;
+      color: #1c1e21;
+    }
+
+    /* BOTÃO PDF */
+    .pdf-btn-wrap {
+      max-width: 680px;
+      margin: 0 auto 16px;
+      text-align: right;
+    }
+    .pdf-btn {
+      background: #1877f2;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(24,119,242,0.35);
+      transition: background 0.2s;
+    }
+    .pdf-btn:hover { background: #0d5fc4; }
+
+    .report {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.12);
+    }
+
+    /* HEADER */
+    .header {
+      background: linear-gradient(135deg, #1877f2, #0d5fc4);
+      padding: 28px 32px;
+      color: white;
+    }
+    .header .tag {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      opacity: 0.75;
+      margin-bottom: 8px;
+    }
+    .header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .header .meta {
+      margin-top: 12px;
+      font-size: 13px;
+      opacity: 0.85;
+      display: flex;
+      gap: 20px;
+    }
+    .header .meta span { display: flex; align-items: center; gap: 5px; }
+    .status-dot {
+      width: 8px; height: 8px;
+      background: #42f56f;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* CREATIVE */
+    .creative {
+      position: relative;
+      background: #000;
+    }
+    .creative img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      aspect-ratio: 9 / 16;
+      max-height: 600px;
+    }
+    .creative .video-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(0,0,0,0.65);
+      color: white;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .creative .video-badge::before {
+      content: '▶';
+      font-size: 9px;
+    }
+
+    /* COPY */
+    .ad-copy {
+      padding: 20px 28px;
+      background: #f7f8fa;
+      border-bottom: 1px solid #e4e6eb;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #444;
+    }
+    .ad-copy .label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #999;
+      margin-bottom: 8px;
+    }
+
+    /* METRICS */
+    .metrics {
+      padding: 28px 28px 10px;
+    }
+    .metrics-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #888;
+      margin-bottom: 18px;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .metric-card {
+      background: #f0f2f5;
+      border-radius: 10px;
+      padding: 16px 14px;
+      text-align: center;
+    }
+    .metric-card.highlight {
+      background: linear-gradient(135deg, #e8f4fd, #d4eafc);
+      border: 1px solid #b3d4f5;
+    }
+    .metric-card .value {
+      font-size: 22px;
+      font-weight: 800;
+      color: #1c1e21;
+      line-height: 1.1;
+    }
+    .metric-card.highlight .value { color: #1877f2; }
+    .metric-card .label {
+      font-size: 11px;
+      color: #777;
+      margin-top: 5px;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    /* SECTIONS */
+    .section {
+      padding: 20px 28px;
+      border-top: 1px solid #e4e6eb;
+    }
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #888;
+      margin-bottom: 16px;
+    }
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+    .info-row .icon { font-size: 18px; width: 26px; flex-shrink: 0; text-align: center; }
+    .info-row .info-label { font-weight: 600; color: #555; min-width: 120px; flex-shrink: 0; }
+    .info-row .info-value { color: #1c1e21; line-height: 1.5; }
+
+    .placements { display: flex; gap: 8px; flex-wrap: wrap; }
+    .placement-tag {
+      background: #e4e6eb;
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #444;
+    }
+    .placement-tag.fb { background: #e7f0fd; color: #1877f2; }
+    .placement-tag.ig { background: #fce4ec; color: #c62828; }
+
+    /* MAPA */
+    .map-area {
+      padding: 0 28px 28px;
+    }
+    .map-container {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #e4e6eb;
+    }
+    .map-container iframe {
+      width: 100%;
+      height: 280px;
+      border: none;
+      display: block;
+    }
+    .map-caption {
+      font-size: 12px;
+      color: #888;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: #f7f8fa;
+      border-top: 1px solid #e4e6eb;
+      padding: 16px 28px;
+      font-size: 11.5px;
+      color: #aaa;
+      text-align: center;
+    }
+    .footer strong { color: #666; }
+
+    /* PRINT / PDF */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .pdf-btn-wrap { display: none; }
+      .report {
+        box-shadow: none;
+        border-radius: 0;
+        max-width: 100%;
+      }
+      .map-container iframe { display: none; }
+      .map-placeholder { display: block !important; }
+    }
+
+    .map-placeholder {
+      display: none;
+      background: #f0f2f5;
+      border-radius: 10px;
+      height: 80px;
+      line-height: 80px;
+      text-align: center;
+      color: #aaa;
+      font-size: 13px;
+      border: 1px solid #e4e6eb;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BOTÃO SALVAR COMO PDF -->
+  <div class="pdf-btn-wrap">
+    <button class="pdf-btn" onclick="window.print()">
+      ⬇ Salvar como PDF
+    </button>
+  </div>
+
+  <div class="report">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div class="tag">Relatório de Anúncio · Meta Ads</div>
+      <h1>Entrega em Pimenteiras do Oeste</h1>
+      <div class="meta">
+        <span><span class="status-dot"></span> Ativo</span>
+        <span>📅 01/04/2026 – 07/04/2026</span>
+        <span>⏱ 6 dias no ar</span>
+      </div>
+    </div>
+
+    <!-- CRIATIVO -->
+    <div class="creative">
+      <img
+        src="https://scontent.foal2-1.fna.fbcdn.net/v/t51.71878-15/656239571_2041716950105775_6455903505226217986_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=e3495b&_nc_eui2=AeHSaIq_4DMKrKKgcsqxlqVKs5caxj5Un5GzlxrGPlSfkWHeRxYXRBq0QPmnPd9EUmnO6ksG2bQzH1nQYCF7-QU-&_nc_ohc=4LckOA-T17EQ7kNvwHY40-R&_nc_oc=AdrKXkscyii_GwW9CIJK-WJNy17epkcpQac8Cwrusfi8Beqas3Lfg7t-kgPzoewPxhI&_nc_zt=23&_nc_ht=scontent.foal2-1.fna&edm=AF0wKlEEAAAA&_nc_gid=LDfBxFXgMas_oHMdQPVPlw&_nc_tpa=Q5bMBQFXxmRdevo_bXiOtG1nlzR0tazBklzEtbuAFUle1ZExlSbUHAQKIvPLIQy5oZq9Hhpf9et4xImF&oh=00_Af2b0YY5mXGUZsFwHeZgaBxM5tR0uLKelKfDZN339k0Nfw&oe=69DADB4F"
+        alt="Criativo do anúncio"
+      >
+      <div class="video-badge">Vídeo</div>
+    </div>
+
+    <!-- COPY -->
+    <div class="ad-copy">
+      <div class="label">Texto do anúncio</div>
+      De 15 a 20 pacientes dependem da fisioterapia em Pimenteiras do Oeste… e uma entrega importante chegou pra mudar essa realidade.<br><br>
+      Uma conquista construída junto com o vice-prefeito Rafael Souza e a vereadora Letícia Souza, que trouxeram essa demanda.<br><br>
+      Quer entender o impacto disso na vida dessas pessoas? Assista ao vídeo.
+    </div>
+
+    <!-- MÉTRICAS -->
+    <div class="metrics">
+      <div class="metrics-title">Desempenho</div>
+      <div class="metrics-grid">
+        <div class="metric-card highlight">
+          <div class="value">298</div>
+          <div class="label">ThruPlay<br>(Visualizações completas)</div>
+        </div>
+        <div class="metric-card highlight">
+          <div class="value">R$ 0,37</div>
+          <div class="label">Custo por<br>resultado</div>
+        </div>
+        <div class="metric-card highlight">
+          <div class="value">R$ 111,53</div>
+          <div class="label">Valor<br>gasto</div>
+        </div>
+        <div class="metric-card">
+          <div class="value">6.059</div>
+          <div class="label">Impressões</div>
+        </div>
+        <div class="metric-card">
+          <div class="value">764</div>
+          <div class="label">Alcance</div>
+        </div>
+        <div class="metric-card">
+          <div class="value">7,93</div>
+          <div class="label">Frequência</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PÚBLICO -->
+    <div class="section">
+      <div class="section-title">Segmentação do Público</div>
+      <div class="info-row">
+        <span class="icon">🎂</span>
+        <span class="info-label">Faixa etária</span>
+        <span class="info-value">18 a 65+ anos</span>
+      </div>
+      <div class="info-row">
+        <span class="icon">👥</span>
+        <span class="info-label">Gênero</span>
+        <span class="info-value">Todos</span>
+      </div>
+      <div class="info-row">
+        <span class="icon">📍</span>
+        <span class="info-label">Localização</span>
+        <span class="info-value">Pimenteiras do Oeste + zona rural (raios de 3 a 5 km)</span>
+      </div>
+      <div class="info-row">
+        <span class="icon">📱</span>
+        <span class="info-label">Posicionamentos</span>
+        <span class="info-value">
+          <div class="placements">
+            <span class="placement-tag fb">Facebook Reels</span>
+            <span class="placement-tag fb">Facebook Stories</span>
+            <span class="placement-tag ig">Instagram Feed</span>
+            <span class="placement-tag ig">Instagram Stories</span>
+            <span class="placement-tag ig">Instagram Explore</span>
+            <span class="placement-tag ig">Instagram Reels</span>
+          </div>
+        </span>
+      </div>
+    </div>
+
+    <!-- MAPA -->
+    <div class="map-area">
+      <div class="section-title">Área de Cobertura</div>
+      <div class="map-container">
+        <!-- Coordenadas corretas: centro urbano de Pimenteiras do Oeste -->
+        <iframe
+          src="https://www.openstreetmap.org/export/embed.html?bbox=-61.0650%2C-13.4750%2C-61.0150%2C-13.4250&layer=mapnik&marker=-13.4500%2C-61.0400"
+          allowfullscreen
+          loading="lazy"
+        ></iframe>
+      </div>
+      <div class="map-placeholder">Pimenteiras do Oeste – RO · Mapa disponível na versão digital</div>
+      <div class="map-caption">Pimenteiras do Oeste – RO · Cobertura: 4 pontos com raios de 3 a 5 km</div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      Gerado em <strong>07/04/2026</strong> · Conta: <strong>CA 01 - Deputado Ismael Crispin</strong> · Meta Ads API
+    </div>
+
+  </div>
+
+  <script>
+    // Define o título da página = nome do PDF ao salvar
+    document.title = "Entrega em Pimenteiras - 07-04-2026";
+  </script>
+
+</body>
+</html>
